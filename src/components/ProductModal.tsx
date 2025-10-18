@@ -9,6 +9,7 @@ import {
 } from 'react-native';
 import { Product } from '../types';
 import { useTheme } from '../contexts/ThemeContext';
+import { Star, X } from 'lucide-react-native';
 
 interface ProductModalProps {
   visible: boolean;
@@ -29,6 +30,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
   const textColor = isDark ? 'text-white' : 'text-gray-900';
   const secondaryTextColor = isDark ? 'text-gray-400' : 'text-gray-600';
   const borderColor = isDark ? 'border-gray-700' : 'border-gray-200';
+  const iconColor = isDark ? '#F9FAFB' : '#1F2937';
 
   return (
     <Modal
@@ -50,7 +52,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               onPress={onClose}
               className="w-10 h-10 items-center justify-center rounded-full bg-gray-200 dark:bg-gray-700"
             >
-              <Text className={`text-xl ${textColor}`}>×</Text>
+              <X color={iconColor} size={20} strokeWidth={1.8} />
             </TouchableOpacity>
           </View>
 
@@ -94,7 +96,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 )}
               </View>
               <View className="flex-row items-center">
-                <Text className="text-2xl mr-1">⭐</Text>
+                <Star
+                  color="#FACC15"
+                  fill="#FACC15"
+                  size={22}
+                  strokeWidth={1.2}
+                  style={{ marginRight: 4 }}
+                />
                 <Text className={`text-lg font-semibold ${textColor}`}>
                   {product.rating}
                 </Text>
@@ -221,7 +229,13 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                         {review.reviewerName}
                       </Text>
                       <View className="flex-row items-center">
-                        <Text className="text-yellow-500 mr-1">⭐</Text>
+                        <Star
+                          color="#FACC15"
+                          fill="#FACC15"
+                          size={18}
+                          strokeWidth={1.2}
+                          style={{ marginRight: 4 }}
+                        />
                         <Text className={`${textColor}`}>{review.rating}</Text>
                       </View>
                     </View>

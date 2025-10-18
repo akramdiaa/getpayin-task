@@ -12,6 +12,7 @@ import { useBiometrics } from '@hooks/useBiometrics';
 import { Input } from '@components/Input';
 import { Button } from '@components/Button';
 import { authService } from '@services/auth.service';
+import { Lock as LockIcon } from 'lucide-react-native';
 
 export const LockScreen: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -64,7 +65,9 @@ export const LockScreen: React.FC = () => {
     <Modal visible={isLocked} animationType="fade" transparent>
       <View className="flex-1 bg-black/90 justify-center items-center px-6">
         <View className="bg-white rounded-3xl p-8 w-full max-w-sm">
-          <Text className="text-3xl font-bold text-center mb-2">🔒</Text>
+          <View className="items-center mb-2">
+            <LockIcon color="#1F2937" size={42} strokeWidth={1.6} />
+          </View>
           <Text className="text-2xl font-bold text-center mb-2">
             App Locked
           </Text>

@@ -2,6 +2,11 @@ import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { TouchableOpacity, Text, Alert, View } from 'react-native';
+import {
+  LogOut as LogOutIcon,
+  ShoppingBag,
+  Smartphone,
+} from 'lucide-react-native';
 import { LoginScreen } from '@features/auth/LoginScreen';
 import { AllProductsScreen } from '@features/products/AllProductsScreen';
 import { CategoryScreen } from '@features/category/CategoryScreen';
@@ -69,7 +74,9 @@ const MainTabs: React.FC = () => {
         options={{
           title: 'All Products',
           tabBarLabel: 'Products',
-          tabBarIcon: () => <Text style={{ fontSize: 20 }}>🛍️</Text>,
+          tabBarIcon: ({ color, size }) => (
+            <ShoppingBag color={color} size={size ?? 20} strokeWidth={1.6} />
+          ),
         }}
       />
       <Tab.Screen
@@ -78,7 +85,9 @@ const MainTabs: React.FC = () => {
         options={{
           title: 'Smartphones',
           tabBarLabel: 'Smartphones',
-          tabBarIcon: () => <Text style={{ fontSize: 20 }}>📱</Text>,
+          tabBarIcon: ({ color, size }) => (
+            <Smartphone color={color} size={size ?? 20} strokeWidth={1.6} />
+          ),
         }}
       />
       <Tab.Screen
@@ -86,14 +95,16 @@ const MainTabs: React.FC = () => {
         component={View}
         options={{
           tabBarLabel: 'Sign Out',
-          tabBarIcon: () => <Text style={{ fontSize: 20 }}>🚪</Text>,
+          tabBarIcon: ({ color, size }) => (
+            <LogOutIcon color={color} size={size ?? 20} strokeWidth={1.6} />
+          ),
           tabBarButton: props => (
             <TouchableOpacity
               onPress={handleLogout}
               style={props.style}
               className="flex-1 items-center justify-center"
             >
-              <Text style={{ fontSize: 20 }}>🚪</Text>
+              <LogOutIcon color="#EF4444" size={20} strokeWidth={1.6} />
               <Text className="text-red-500 font-semibold text-xs mt-1">
                 Sign Out
               </Text>

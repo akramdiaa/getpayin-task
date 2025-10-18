@@ -15,6 +15,7 @@ import { useBiometrics } from '@hooks/useBiometrics';
 import { Input } from '@components/Input';
 import { Button } from '@components/Button';
 import Toast from 'react-native-toast-message';
+import { Fingerprint } from 'lucide-react-native';
 
 export const LoginScreen: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -139,7 +140,12 @@ export const LoginScreen: React.FC = () => {
                 disabled={loginMutation.isPending}
                 className="bg-gray-100 py-4 rounded-xl items-center border border-gray-300"
               >
-                <Text className="text-2xl mb-2">🔐</Text>
+                <Fingerprint
+                  color="#1F2937"
+                  size={32}
+                  strokeWidth={1.6}
+                  style={{ marginBottom: 8 }}
+                />
                 <Text className="text-gray-900 font-semibold text-base">
                   Login with Biometrics
                 </Text>
