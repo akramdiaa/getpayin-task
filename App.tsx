@@ -1,45 +1,76 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import './global.css';
+import React, { useEffect } from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { Provider } from 'react-redux';
+import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import Toast from 'react-native-toast-message';
+import { store } from './src/app/store';
+import { queryClient, persister } from './src/services/queryClient';
+import { Navigation } from './src/navigation';
+import { LockScreen } from './src/features/auth/LockScreen';
+import { ThemeProvider } from './src/contexts/ThemeContext';
+import { useAutoLock } from './src/hooks/useAutoLock';
+import { useAppDispatch } from './src/app/hooks';
+import { setUser, lockApp } from './src/features/auth/authSlice';
+import { authService } from './src/services/auth.service';
+import { useBiometrics } from './src/hooks/useBiometrics';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+const AppContent: React.FC = () => {
+  const dispatch = useAppDispatch();
+  const { resetTimer } = useAutoLock();
+  const { checkBiometrics, authenticate } = useBiometrics();
 
-function App() {
-  const isDarkMode = useColorScheme() === 'dark';
+  useEffect(() => {
+    const initAuth = async () => {
+      const token = authService.getStoredToken();
+      const user = authService.getStoredUser();
+
+      if (token && user) {
+        dispatch(setUser(user));
+        dispatch(lockApp());
+
+        const biometricsAvailable = await checkBiometrics();
+        if (biometricsAvailable) {
+          const success = await authenticate();
+          if (!success) {
+            dispatch(lockApp());
+          }
+        }
+      }
+    };
+
+    initAuth();
+  }, []);
 
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
-    </SafeAreaProvider>
+    <GestureHandlerRootView
+      style={{ flex: 1 }}
+      onTouchStart={resetTimer}
+      onTouchMove={resetTimer}
+    >
+      <NavigationContainer>
+        <Navigation />
+        <LockScreen />
+        <Toast />
+      </NavigationContainer>
+    </GestureHandlerRootView>
   );
-}
+};
 
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
+function App(): React.JSX.Element {
   return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
+    <Provider store={store}>
+      <PersistQueryClientProvider
+        client={queryClient}
+        persistOptions={{ persister }}
+      >
+        <ThemeProvider>
+          <AppContent />
+        </ThemeProvider>
+      </PersistQueryClientProvider>
+    </Provider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
